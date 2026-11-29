@@ -73,6 +73,29 @@
 .biz-price-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 @media(min-width:1024px){.biz-price-grid{gap:32px}}
 @media(max-width:639px){.biz-price-grid{grid-template-columns:1fr}#restoredHero{padding:96px 0 38px;min-height:100svh}#restoredHero>div:nth-child(2){padding:0 18px}}
+/* Restore original brand logo and show the confirmed building map. */
+.biz-main-header{background:rgba(255,255,255,.98);border-bottom:1px solid #e2e8f0;box-shadow:0 2px 12px rgba(15,23,42,.08)}
+.biz-nav-wrap{gap:16px}
+.biz-brand{flex-shrink:0;min-width:0;max-width:35%}
+.biz-original-logo{display:block;height:66px;width:auto;max-width:280px;object-fit:contain}
+.biz-top-links{gap:clamp(10px,1.1vw,20px)}
+.biz-top-links a{color:#334155}
+.biz-top-links a:hover{color:#1d4ed8}
+.biz-nav-phone{color:#144a8f;border-color:#bfd3ea;background:#f8fafc}
+.biz-nav-phone:hover{background:#eaf2ff}
+.biz-location-card{overflow:hidden;background:white;border:1px solid #e2e8f0;border-radius:24px;box-shadow:0 16px 36px rgba(15,23,42,.12)}
+.biz-location-map{display:block;width:100%;height:360px;border:0;background:#e2e8f0}
+.biz-location-details{padding:20px 24px;text-align:center}
+.biz-location-details h3{font-size:20px;color:#0f172a;font-weight:800}
+.biz-location-details p{margin-top:7px;line-height:1.65;color:#475569}
+.biz-location-details small{font-size:12px;color:#64748b}
+.biz-location-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:15px}
+.biz-location-links a{display:inline-flex;align-items:center;justify-content:center;padding:10px 14px;border-radius:9px;font-weight:700;font-size:13px;text-decoration:none}
+.biz-map-naver{background:#03c75a;color:#fff}
+.biz-map-kakao{background:#fee500;color:#191919}
+.biz-map-google{background:#f1f5f9;color:#144a8f}
+@media(max-width:980px){.biz-brand{max-width:none}.biz-original-logo{height:57px;max-width:250px}}
+@media(max-width:767px){.biz-original-logo{height:49px;max-width:min(200px,calc(100vw - 151px))}.biz-nav-wrap{gap:8px}.biz-location-map{height:300px}.biz-location-details{padding:16px 12px}}
 </style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased">
@@ -81,8 +104,7 @@
 <header class="biz-main-header">
   <div class="biz-nav-wrap">
     <a class="biz-brand" href="/" aria-label="비즈스토리 홈">
-      <span class="biz-brand-mark" aria-hidden="true">B</span>
-      <span class="biz-brand-type"><strong>K-BIZSTORY</strong><small>YOUR BUSINESS STARTS HERE</small></span>
+      <img class="biz-original-logo" src="/bizstory-logo-2026.png" alt="비즈스토리 — Your Business Starts Here." fetchpriority="high">
     </a>
     <nav class="biz-top-links" aria-label="주요 메뉴">
       <a href="#services">서비스 소개</a>
@@ -90,6 +112,7 @@
       <a href="/industry.html">업종조회</a>
       <a href="#support">세무·행정 지원</a>
       <a href="#faq">고객센터</a>
+      <a href="#location">오시는 길</a>
     </nav>
     <div class="biz-nav-actions">
       <a class="biz-nav-phone" href="tel:18662265" aria-label="대표번호 1866-2265로 전화하기"><span aria-hidden="true">☎</span> 1866-2265</a>
@@ -315,10 +338,18 @@ function selectPricingConsult(type,months){const inquiry=document.getElementById
         </div>
 
        <!-- 확정 주소 및 지도 안내 -->
-<div class="relative h-[500px] rounded-3xl overflow-hidden shadow-2xl border border-slate-200 bg-gradient-to-br from-blue-50 to-slate-100 flex flex-col items-center justify-center text-center p-8">
-<div class="w-16 h-16 rounded-full bg-white shadow flex items-center justify-center text-3xl" aria-hidden="true">📍</div><h3 class="text-xl font-bold text-slate-900 mt-6">비즈스토리 오시는 길</h3>
-<p class="max-w-sm text-slate-600 mt-3 leading-7">서울특별시 강남구 테헤란로6길 30, 5층<br>현재 오픈 준비 중이며 방문 전 사전 상담을 부탁드립니다.</p>
-<a href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%ED%85%8C%ED%97%A4%EB%9E%80%EB%A1%9C6%EA%B8%B8%2030" target="_blank" rel="noopener noreferrer" class="mt-6 px-6 py-3 rounded-xl bg-blue-700 text-white font-bold hover:bg-blue-800">네이버 지도에서 위치 확인</a><button type="button" onclick="openConsultModal()" class="mt-3 px-6 py-3 rounded-xl border border-blue-700 text-blue-700 font-bold">사전 상담 신청</button></div>
+<div class="biz-location-card">
+  <iframe class="biz-location-map" src="https://maps.google.com/maps?q=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%ED%85%8C%ED%97%A4%EB%9E%80%EB%A1%9C6%EA%B8%B8%2030&amp;z=17&amp;output=embed&amp;hl=ko" title="비즈스토리 오시는 길 지도 — 서울 강남구 테헤란로6길 30" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <div class="biz-location-details">
+    <h3>비즈스토리 오시는 길</h3>
+    <p>서울특별시 강남구 테헤란로6길 30, 5층<br><small>지번: 역삼동 827-37 · 방문 전 사전 상담 부탁드립니다.</small></p>
+    <div class="biz-location-links">
+      <a href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%ED%85%8C%ED%97%A4%EB%9E%80%EB%A1%9C6%EA%B8%B8%2030" target="_blank" rel="noopener noreferrer" class="biz-map-naver">네이버 지도</a>
+      <a href="https://map.kakao.com/link/search/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%ED%85%8C%ED%97%A4%EB%9E%80%EB%A1%9C6%EA%B8%B8%2030" target="_blank" rel="noopener noreferrer" class="biz-map-kakao">카카오 지도</a>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%ED%85%8C%ED%97%A4%EB%9E%80%EB%A1%9C6%EA%B8%B8%2030" target="_blank" rel="noopener noreferrer" class="biz-map-google">구글 지도</a>
+    </div>
+  </div>
+</div>
       </div>
     </div>
   </section>
