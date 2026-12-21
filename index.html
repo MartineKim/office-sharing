@@ -109,7 +109,7 @@
     <nav class="biz-top-links" aria-label="주요 메뉴">
       <a href="#services">서비스 소개</a>
       <a href="#pricing">공유오피스·요금</a>
-      <a href="/industry.html">업종조회</a>
+      <a href="/industry">업종조회</a>
       <a href="#support">세무·행정 지원</a>
       <a href="#faq">고객센터</a>
       <a href="#location">오시는 길</a>
@@ -382,7 +382,7 @@ function selectPricingConsult(type,months){const inquiry=document.getElementById
       <nav class="flex flex-wrap gap-x-4 gap-y-1 font-bold text-sky-400 mb-4" aria-label="바로가기">
         <a href="#services" class="hover:underline">서비스 안내</a><span class="text-neutral-600">|</span>
         <a href="#support" class="hover:underline">사업자 지원</a><span class="text-neutral-600">|</span>
-        <a href="industry.html" class="hover:underline">업종조회 리포트</a><span class="text-neutral-600">|</span><a href="/privacy.html" class="hover:underline">개인정보 처리방침</a>
+        <a href="/industry" class="hover:underline">업종조회 리포트</a><span class="text-neutral-600">|</span><a href="/privacy.html" class="hover:underline">개인정보 처리방침</a>
       </nav>
       <p class="text-neutral-300">브랜드명: 비즈스토리 BizStory · 오픈 준비 중 (사업자 정보 확정 후 공개)</p>
       <p class="text-neutral-300">사업장 주소: 서울특별시 강남구 테헤란로6길 30, 5층</p>
@@ -484,7 +484,7 @@ finally{btn.disabled=false;btn.textContent="상담 신청 완료하기";}
       const params = new URLSearchParams(window.location.search);
       const next = new URLSearchParams(); next.set("q", keyword);
       ["utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach(k => { if(params.get(k)) next.set(k, params.get(k)); });
-      window.location.href = "industry.html?" + next.toString();
+      window.location.href = "/industry?" + next.toString();
     }
   </script>
 
